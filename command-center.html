@@ -14,11 +14,38 @@
 h1,h2,h3{margin:0;text-wrap:balance}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+/* hero: deep navy to teal horizon with layered waves, corporate site feel; cards get soft shadow */
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,#041a2e 0%,#07344d 45%,#0b5c6b 100%)}
+.hero svg.bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .in{position:relative;max-width:1320px;margin:0 auto;padding:0 20px}
+.hnav{display:flex;align-items:center;gap:22px;height:64px;border-bottom:1px solid rgba(255,255,255,.14)}
+.hnav b{font:700 17px/1 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.hnav b span{display:inline-block;width:10px;height:10px;border-radius:50%;background:#5fd0e0;margin-right:10px}
+.hnav nav2{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.hnav a{color:rgba(255,255,255,.86);text-decoration:none;font-size:13.5px;padding:8px 12px;border-radius:99px}
+.hnav a:hover{background:rgba(255,255,255,.12);color:#fff}
+.hbody{padding:54px 0 70px;max-width:760px}
+.hbody .ey{font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#8fe3ee}
+.hbody h1{font:700 clamp(30px,5vw,52px)/1.08 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:-.02em;margin:12px 0 14px;color:#fff}
+.hbody p{font-size:16px;line-height:1.55;color:rgba(255,255,255,.82);max-width:62ch;margin:0}
+.hbtn{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hbtn a{text-decoration:none;font:600 14px 'IBM Plex Sans',system-ui,sans-serif;padding:11px 20px;border-radius:99px}
+.hbtn a.p{background:#fff;color:#07344d}.hbtn a.s{border:1px solid rgba(255,255,255,.5);color:#fff}
+.hbtn a:hover{filter:brightness(.94)}
+.hstats{position:relative;max-width:1320px;margin:-34px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;z-index:2}
+.hstats div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;box-shadow:0 8px 24px rgba(4,26,46,.12)}
+.hstats b{display:block;font:600 20px 'IBM Plex Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.hstats span{font-size:12px;color:var(--muted)}
+.card,.kpi{border-radius:12px;box-shadow:0 1px 2px rgba(4,26,46,.05),0 6px 18px rgba(4,26,46,.05)}
+[id^=sec-]{scroll-margin-top:96px}
+@media (max-width:700px){.hnav nav2{display:none}.hbody{padding:36px 0 56px}}
+</style>
 </head>
 <body><div style="background:#fff4d6;color:#5a4300;border-bottom:1px solid #e3c766;padding:6px 16px;font:500 12px system-ui,sans-serif;text-align:center">Simulasi perencanaan. Angka adalah asumsi awal dan belum merupakan komitmen atau data final.</div>
 <style>
 .shell{display:grid;grid-template-columns:230px minmax(0,1fr);max-width:1400px;margin:0 auto}
-nav{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:18px 12px 18px 16px;border-right:1px solid var(--line)}
+nav{position:sticky;top:0;align-self:start;height:100vh;padding-top:44px;overflow:auto;padding:18px 12px 18px 16px;border-right:1px solid var(--line)}
 nav b{display:block;font-size:15px;margin-bottom:2px}nav small{color:var(--muted);display:block;margin-bottom:14px}
 nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:13px}
 nav a:hover{background:var(--soft)}nav a i{font:11px var(--m);font-style:normal;color:var(--muted)}
@@ -50,6 +77,7 @@ dd.nil{color:var(--muted);font-weight:400}
 a.lnk{color:var(--accent)}
 @media (max-width:820px){.shell{grid-template-columns:1fr}nav{position:static;height:auto;border:0;border-bottom:1px solid var(--line)}nav a{display:inline-flex}}
 </style>
+<div class="hero"><svg class="bg" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><radialGradient id="g1" cx="78%" cy="30%" r="45%"><stop offset="0" stop-color="#5fd0e0" stop-opacity=".45"/><stop offset="1" stop-color="#5fd0e0" stop-opacity="0"/></radialGradient><pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#fff" opacity=".09"/></pattern></defs><rect width="1440" height="520" fill="url(#dots)"/><rect width="1440" height="520" fill="url(#g1)"/><circle cx="1130" cy="170" r="74" fill="#fff" opacity=".10"/><path d="M0 380 C240 330 420 430 700 385 C980 340 1200 420 1440 360 L1440 520 L0 520Z" fill="#fff" opacity=".07"/><path d="M0 430 C260 390 460 470 740 430 C1020 390 1220 470 1440 420 L1440 520 L0 520Z" fill="#fff" opacity=".08"/><path d="M0 470 C300 440 520 500 800 470 C1080 440 1260 500 1440 465 L1440 520 L0 520Z" fill="#f3f5f2" opacity=".95"/></svg><div class="in"><div class="hnav"><b><span></span>Eramarindo</b><nav2><a href="#exec">Ringkasan</a><a href="#keu">Keuangan</a><a href="#scm">Rantai pasok</a><a href="#energi">Energi</a><a href="#hsse">HSSE</a><a href="index.html">Cashflow 90 hari</a></nav2></div><div class="hbody"><div class="ey">Enterprise Command Center</div><h1>Dashboard keuangan dan operasional</h1><p>Peta 30 modul dan KPI untuk C-level sampai manajer lini, dengan angka rencana dari budget 90 hari.</p><div class="hbtn"><a class="p" href="#exec">Ringkasan eksekutif</a><a class="s" href="index.html">Buka cashflow 90 hari</a></div></div></div></div><div class="hstats"><div><b>7 klaster</b><span>Fungsional</span></div><div><b>25 + 5 modul</b><span>Inti dan pelengkap</span></div><div><b>Rp 2,5 T</b><span>Rencana 90 hari</span></div></div>
 <div class="shell">
 <nav id="nav" aria-label="Klaster"><b>Command Center</b><small>Eramarindo Corporation</small></nav>
 <main>

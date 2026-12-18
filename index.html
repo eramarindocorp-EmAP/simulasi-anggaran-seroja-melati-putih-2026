@@ -18,6 +18,33 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .num{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+/* hero: deep navy to teal horizon with layered waves, corporate site feel; cards get soft shadow */
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,#041a2e 0%,#07344d 45%,#0b5c6b 100%)}
+.hero svg.bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .in{position:relative;max-width:1320px;margin:0 auto;padding:0 20px}
+.hnav{display:flex;align-items:center;gap:22px;height:64px;border-bottom:1px solid rgba(255,255,255,.14)}
+.hnav b{font:700 17px/1 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.hnav b span{display:inline-block;width:10px;height:10px;border-radius:50%;background:#5fd0e0;margin-right:10px}
+.hnav nav2{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.hnav a{color:rgba(255,255,255,.86);text-decoration:none;font-size:13.5px;padding:8px 12px;border-radius:99px}
+.hnav a:hover{background:rgba(255,255,255,.12);color:#fff}
+.hbody{padding:54px 0 70px;max-width:760px}
+.hbody .ey{font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#8fe3ee}
+.hbody h1{font:700 clamp(30px,5vw,52px)/1.08 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:-.02em;margin:12px 0 14px;color:#fff}
+.hbody p{font-size:16px;line-height:1.55;color:rgba(255,255,255,.82);max-width:62ch;margin:0}
+.hbtn{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hbtn a{text-decoration:none;font:600 14px 'IBM Plex Sans',system-ui,sans-serif;padding:11px 20px;border-radius:99px}
+.hbtn a.p{background:#fff;color:#07344d}.hbtn a.s{border:1px solid rgba(255,255,255,.5);color:#fff}
+.hbtn a:hover{filter:brightness(.94)}
+.hstats{position:relative;max-width:1320px;margin:-34px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;z-index:2}
+.hstats div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;box-shadow:0 8px 24px rgba(4,26,46,.12)}
+.hstats b{display:block;font:600 20px 'IBM Plex Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.hstats span{font-size:12px;color:var(--muted)}
+.card,.kpi{border-radius:12px;box-shadow:0 1px 2px rgba(4,26,46,.05),0 6px 18px rgba(4,26,46,.05)}
+[id^=sec-]{scroll-margin-top:96px}
+@media (max-width:700px){.hnav nav2{display:none}.hbody{padding:36px 0 56px}}
+</style>
 </head>
 <body><div style="background:#fff4d6;color:#5a4300;border-bottom:1px solid #e3c766;padding:6px 16px;font:500 12px system-ui,sans-serif;text-align:center">Simulasi perencanaan. Angka adalah asumsi awal dan belum merupakan komitmen atau data final.</div>
 <style>
@@ -36,13 +63,7 @@ button:hover{border-color:var(--accent)}button.on{background:var(--accent);color
 .seg{display:inline-flex}.seg button{border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:6px 0 0 6px;margin:0}.seg button:last-child{border-radius:0 6px 6px 0}
 .fcount{margin-left:auto;color:var(--muted);font-size:12px}
 </style>
-<div class="wrap">
-<header class="top">
-<h1>Eramarindo Corporation · Cashflow persiapan 90 hari</h1>
-<p>Rencana pendanaan 21 Des 2026 – 19 Mar 2027 untuk Jakarta (Head Office), Padang (Sub Regional Sumatra) dan Kupang (Sub Regional Nusa Tenggara). Nilai dihitung dari unit rate × volume, kurs Rp 19.000/US$, kontingensi 17,5% dan pajak.</p>
-<p style="margin-top:8px"><span class="tag">Envelope Rp 2,5 T</span><span class="tag">Kurs 19.000</span><span class="tag">Kontingensi 17,5%</span><span class="tag">PPN 11%</span></p>
-</header>
-</div>
+<div class="hero"><svg class="bg" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><radialGradient id="g1" cx="78%" cy="30%" r="45%"><stop offset="0" stop-color="#5fd0e0" stop-opacity=".45"/><stop offset="1" stop-color="#5fd0e0" stop-opacity="0"/></radialGradient><pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#fff" opacity=".09"/></pattern></defs><rect width="1440" height="520" fill="url(#dots)"/><rect width="1440" height="520" fill="url(#g1)"/><circle cx="1130" cy="170" r="74" fill="#fff" opacity=".10"/><path d="M0 380 C240 330 420 430 700 385 C980 340 1200 420 1440 360 L1440 520 L0 520Z" fill="#fff" opacity=".07"/><path d="M0 430 C260 390 460 470 740 430 C1020 390 1220 470 1440 420 L1440 520 L0 520Z" fill="#fff" opacity=".08"/><path d="M0 470 C300 440 520 500 800 470 C1080 440 1260 500 1440 465 L1440 520 L0 520Z" fill="#f3f5f2" opacity=".95"/></svg><div class="in"><div class="hnav"><b><span></span>Eramarindo</b><nav2><a href="#kpis">Ringkasan</a><a href="#sec-bars">Pendanaan</a><a href="#sec-sc">S-Curve</a><a href="#sec-gantt">Gantt</a><a href="#sec-ptl">Timeline</a><a href="#sec-tbl">Rincian</a><a href="command-center.html">Command Center</a></nav2></div><div class="hbody"><div class="ey">Persiapan 90 hari · 21 Des 2026 – 19 Mar 2027</div><h1>Rencana pendanaan Eramarindo Corporation</h1><p>Cashflow Jakarta, Padang dan Kupang dari unit rate dan volume, lengkap dengan kontingensi 17,5%, pajak, jadwal Gantt dan project timeline.</p><div class="hbtn"><a class="p" href="#sec-bars">Lihat cashflow</a><a class="s" href="command-center.html">Buka Command Center</a></div></div></div></div><div class="hstats"><div><b>Rp 2,5 T</b><span>Envelope anggaran</span></div><div><b>3 area</b><span>Jakarta, Padang, Kupang</span></div><div><b>210 pos</b><span>Unit rate × volume</span></div><div><b>Rp 19.000</b><span>Kurs per US$</span></div><div><b>17,5%</b><span>Kontingensi</span></div></div>
 <div class="fbar"><div class="wrap"><div class="fgrid">
 <label>Budget area<select id="f-area"><option value="">Semua area</option><option value="JKT">Jakarta</option><option value="PDG">Padang</option><option value="KPG">Kupang</option></select></label>
 <label>Accounting class<select id="f-cls"><option value="">Semua class</option><option>CAPEX</option><option>OPEX</option><option>Prepayment</option></select></label>
@@ -55,7 +76,7 @@ button:hover{border-color:var(--accent)}button.on{background:var(--accent);color
 </div></div></div>
 <div class="wrap" id="main">
 <style>
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:16px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:22px 0 16px;scroll-margin-top:96px}
 .kpi{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;border-left:3px solid var(--accent)}
 .kpi .l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .kpi .v{font:600 22px var(--f);margin:2px 0;font-variant-numeric:tabular-nums}
@@ -80,10 +101,10 @@ svg .grid{stroke:var(--line);stroke-width:1}
 @media (max-width:900px){.grid2{grid-template-columns:1fr}.donutwrap{grid-template-columns:1fr}}
 </style>
 <div class="grid2">
-<div class="card"><h2>Plan funding by Budget Area</h2><div class="sub">Kebutuhan dana per minggu, termasuk kontingensi dan pajak. Dana standby tidak ikut dihitung kecuali dicentang.</div><div id="bars"></div><div class="legend" id="bars-l"></div></div>
+<div class="card" id="sec-bars"><h2>Plan funding by Budget Area</h2><div class="sub">Kebutuhan dana per minggu, termasuk kontingensi dan pajak. Dana standby tidak ikut dihitung kecuali dicentang.</div><div id="bars"></div><div class="legend" id="bars-l"></div></div>
 <div class="card"><h2>Komposisi CAPEX, OPEX dan Prepayment</h2><div class="sub">Porsi dari total yang terfilter</div><div id="donut"></div></div>
 </div>
-<div class="card" style="margin-bottom:12px">
+<div class="card" id="sec-sc" style="margin-bottom:12px">
 <div class="chead"><div><h2>S-Curve plan vs actual</h2><div class="sub">Kumulatif harian. Actual dihitung dari kolom Realisasi pada tabel sampai tanggal status.</div></div>
 <label class="slider" for="sd">Tanggal status <input id="sd" type="range" min="0" max="90" step="1" value="0"><b id="sd-l" class="num"></b></label></div>
 <div id="scurve"></div><div class="legend" id="sc-l"></div></div>
@@ -111,10 +132,10 @@ svg .grid{stroke:var(--line);stroke-width:1}
 .ms i{position:absolute;top:-7px;width:12px;height:12px;background:var(--warn);transform:rotate(45deg);border-radius:2px;margin-left:-6px}
 .ms em{position:absolute;font-style:normal;font-size:11px;line-height:1.25;max-width:150px;color:var(--ink);border-left:1px solid var(--line);padding-left:4px}
 </style>
-<div class="card gcard"><div class="chead"><div><h2>Timeline Gantt</h2><div class="sub">Setiap bar adalah satu pos biaya. Garis tebal di kiri bar menandai priority P1.</div></div>
+<div class="card gcard" id="sec-gantt"><div class="chead"><div><h2>Timeline Gantt</h2><div class="sub">Setiap bar adalah satu pos biaya. Garis tebal di kiri bar menandai priority P1.</div></div>
 <div class="seg" role="group" aria-label="Zoom Gantt"><button type="button" data-z="day">Hari</button><button type="button" data-z="week" class="on">Minggu</button><button type="button" data-z="month">Bulan</button></div></div>
 <div class="gscroll" id="gantt"></div><div class="legend"><span><i style="background:var(--jkt)"></i>Jakarta</span><span><i style="background:var(--pdg)"></i>Padang</span><span><i style="background:var(--kpg)"></i>Kupang</span></div></div>
-<div class="card gcard"><h2>Project timeline</h2><div class="sub">Tiga paket kerja dari pos biaya yang terfilter, dan milestone kunci dalam 90 hari.</div>
+<div class="card gcard" id="sec-ptl"><h2>Project timeline</h2><div class="sub">Tiga paket kerja dari pos biaya yang terfilter, dan milestone kunci dalam 90 hari.</div>
 <div id="ptl"></div></div>
 <style>
 .tw{overflow:auto;max-height:620px;border:1px solid var(--line);border-radius:6px}
@@ -129,7 +150,7 @@ tfoot td{position:sticky;bottom:0;background:var(--soft);font-weight:600}
 td input{min-width:0;width:90px;padding:3px 5px;text-align:right}td select{min-width:0;padding:3px 4px}
 ul.as{margin:8px 0 0;padding-left:18px;display:grid;gap:5px;max-width:110ch}
 </style>
-<div class="card gcard"><div class="chead"><div><h2>Rincian anggaran dan unit rate</h2><div class="sub" id="tsub"></div></div><button type="button" id="csv">Salin CSV</button></div><div class="tw" id="tw"></div></div>
+<div class="card gcard" id="sec-tbl"><div class="chead"><div><h2>Rincian anggaran dan unit rate</h2><div class="sub" id="tsub"></div></div><button type="button" id="csv">Salin CSV</button></div><div class="tw" id="tw"></div></div>
 <div class="card gcard"><h2>Gate evaluasi vendor khusus</h2><div class="sub">DP berstatus Standby dan baru dilepas setelah vendor lolos semua tahap. Kriteria di bawah adalah usulan, sesuaikan dengan prosedur pengadaan Eramarindo.</div>
 <ul class="as"><li><b>Tahap 1, legalitas dan keuangan:</b> akta dan izin usaha, NPWP, laporan keuangan, referensi bank, tidak masuk daftar hitam.</li>
 <li><b>Tahap 2, sistem manajemen:</b> bukti sertifikat ISO 9001 (mutu), ISO 14001 (lingkungan), ISO 45001 atau SMK3 (K3), masih berlaku dan dikeluarkan lembaga sertifikasi terakreditasi KAN. Sertifikat diverifikasi langsung ke penerbitnya.</li>
