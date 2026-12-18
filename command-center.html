@@ -67,10 +67,10 @@ const P={
 "tax": "Rp 192,9 M",
 "capex": "Rp 1,55 T",
 "opex": "Rp 69,1 M",
-"pre": "Rp 877,6 M",
+"pre": "Rp 876,7 M",
 "jkt": "Rp 1,64 T",
-"pdg": "Rp 326,4 M",
-"kpg": "Rp 530,3 M",
+"pdg": "Rp 326,7 M",
+"kpg": "Rp 530,5 M",
 "c30": "Rp 1,36 T",
 "c60": "Rp 1,74 T",
 "c90": "Rp 2,50 T",
@@ -92,7 +92,7 @@ const P={
 "safety": "Rp 4,0 M",
 "sec_cost": "Rp 1,7 M",
 "logis": "Rp 45,7 M",
-"dp": "Rp 826,7 M",
+"dp": "Rp 825,8 M",
 "ppn": "Rp 175,3 M",
 "bphtb": "Rp 16,5 M",
 "pph21": "Rp 1,1 M",
@@ -114,7 +114,7 @@ const C=[
  ['Corporate Legal, Corsec & Media',[['Budget legalitas, notaris, ISO, izin',P.legal],['Masa berlaku izin (alert H-90)'],['Status sengketa hukum'],['Sentimen media']],'Budget 90 hari + register izin'],
  ['IT & Telekomunikasi',[['Budget peralatan IT dan telekomunikasi',P.it],['Uptime jaringan dan server'],['Konektivitas VSAT kapal dan remote site'],['Tiket helpdesk dan ancaman siber']],'Budget 90 hari + NMS']]],
 ['scm','Rantai pasok, logistik, maritim dan armada','4 modul',[
- ['SCM & Procurement',[['Budget peralatan logistik dan warehouse',P.logis],['Lead time pengadaan'],['Status Purchase Order'],['Evaluasi vendor dan cost saving']],'Budget 90 hari + ERP'],
+ ['SCM & Procurement',[['Budget peralatan logistik dan warehouse',P.logis],['Lead time pengadaan'],['Status Purchase Order'],['Vendor lolos evaluasi kelayakan'],['Vendor bersertifikat sistem manajemen (ISO 9001/14001/45001)'],['Skor evaluasi vendor dan cost saving']],'Budget 90 hari + ERP'],
  ['Logistic Shorebase Management',[['Container direncanakan (unit)',nfx(P.cont_units)],['Utilitas open yard dan gudang'],['Pergerakan kargo harian'],['Jadwal loading/unloading']],'Budget 90 hari + WMS'],
  ['Pelayaran & Fleet Management',[['Kapal time charter direncanakan',P.vessels+' kapal'],['Budget kontrak perkapalan',P.charter],['Posisi live AIS/GPS'],['Availability vs maintenance'],['Konsumsi BBM per mil']],'Budget 90 hari + AIS'],
  ['Fuel Bunker Management',[['Stok BBM tangki bunker'],['Volume bunkering'],['Selisih susut (losses)'],['Harga beli vs jual']],'Tank gauging / ERP']]],
@@ -147,7 +147,7 @@ function card(m){const has=m[1].some(k=>k[1]!==undefined);
 function execHtml(){return `<section class="sec" id="exec"><h2>Ringkasan eksekutif</h2><p>Halaman beranda untuk C-level.</p><div class="exec">
 <div class="card"><h3>Financial snapshot<span class="chip ok">Dari rencana budget</span></h3><div class="big">${P.total}</div><div class="src" style="margin:0">Rencana pengeluaran 90 hari (21 Des 2026 – 19 Mar 2027)</div><dl><div><dt>Jakarta</dt><dd>${P.jkt}</dd></div><div><dt>Padang</dt><dd>${P.pdg}</dd></div><div><dt>Kupang</dt><dd>${P.kpg}</dd></div><div><dt>Pendapatan vs target, EBITDA, margin</dt><dd class="nil">belum terhubung</dd></div></dl></div>
 <div class="card"><h3>Operational readiness index<span class="chip wait">Menunggu data</span></h3><dl><div><dt>Ketersediaan armada</dt><dd class="nil">belum terhubung</dd></div><div><dt>Utilitas terminal dan tangki</dt><dd class="nil">belum terhubung</dd></div><div><dt>Uptime air dan listrik</dt><dd class="nil">belum terhubung</dd></div><div><dt>Kepatuhan HSE</dt><dd class="nil">belum terhubung</dd></div></dl></div>
-<div class="card"><h3>Critical alerts dan bottleneck<span class="chip ok">Dari rencana budget</span></h3><ul class="al"><li>DP Vendor Khusus berstatus standby<small>Dana ${P.dp} dicadangkan, belum dikomitmenkan. Kontrak vendor belum ada.</small></li><li>Legalitas, notaris, alamat pajak selesai H30 (19 Jan)<small>Prioritas P1, dasar semua izin operasi.</small></li><li>Kebutuhan kas ${P.c30} sudah terpakai di H30<small>Dari total ${P.c90}.</small></li><li>Audit 2023-2025 selesai H69 (28 Feb)<small>Ketergantungan untuk pelaporan dan pajak.</small></li></ul></div></div></section>`}
+<div class="card"><h3>Critical alerts dan bottleneck<span class="chip ok">Dari rencana budget</span></h3><ul class="al"><li>DP Vendor Khusus berstatus standby<small>Dana ${P.dp} dicadangkan. Dilepas setelah vendor lolos evaluasi kelayakan dan verifikasi sistem manajemen (gate H14).</small></li><li>Legalitas, notaris, alamat pajak selesai H30 (19 Jan)<small>Prioritas P1, dasar semua izin operasi.</small></li><li>Kebutuhan kas ${P.c30} sudah terpakai di H30<small>Dari total ${P.c90}.</small></li><li>Audit 2023-2025 selesai H69 (28 Feb)<small>Ketergantungan untuk pelaporan dan pajak.</small></li></ul></div></div></section>`}
 function render(){let out='',nav='<b>Command Center</b><small>Eramarindo Corporation</small>';
  C.forEach(c=>{const cnt=c[3].length;nav+=`<a href="#${c[0]}" data-id="${c[0]}">${c[1]}<i>${cnt||''}</i></a>`;
   if(c[0]==='exec'){if(view==='all'&&!q)out+=execHtml();return}
