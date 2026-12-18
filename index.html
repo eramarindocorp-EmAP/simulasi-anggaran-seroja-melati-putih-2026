@@ -50,7 +50,7 @@ button:hover{border-color:var(--accent)}button.on{background:var(--accent);color
 <label>Status<select id="f-status"><option value="">Semua status</option><option>Rencana</option><option>Standby</option><option>Berjalan</option><option>Terkomitmen</option><option>Dibayar</option></select></label>
 <label>Cari item<input id="f-q" type="search" placeholder="mis. container, sewa"></label>
 <label>Mata uang<span class="seg"><button id="c-idr" class="on" type="button">IDR</button><button id="c-usd" type="button">USD</button></span></label>
-<button id="f-reset" type="button">Reset filter</button>
+<label style="flex-direction:row;align-items:center;gap:6px;text-transform:none;font-size:12.5px;color:var(--ink)"><input type="checkbox" id="f-sb"> Sertakan dana standby di kurva</label><button id="f-reset" type="button">Reset filter</button>
 <span class="fcount" id="fcount"></span>
 </div></div></div>
 <div class="wrap" id="main">
@@ -80,7 +80,7 @@ svg .grid{stroke:var(--line);stroke-width:1}
 @media (max-width:900px){.grid2{grid-template-columns:1fr}.donutwrap{grid-template-columns:1fr}}
 </style>
 <div class="grid2">
-<div class="card"><h2>Plan funding by Budget Area</h2><div class="sub">Kebutuhan dana per minggu (termasuk kontingensi dan pajak)</div><div id="bars"></div><div class="legend" id="bars-l"></div></div>
+<div class="card"><h2>Plan funding by Budget Area</h2><div class="sub">Kebutuhan dana per minggu, termasuk kontingensi dan pajak. Dana standby tidak ikut dihitung kecuali dicentang.</div><div id="bars"></div><div class="legend" id="bars-l"></div></div>
 <div class="card"><h2>Komposisi CAPEX, OPEX dan Prepayment</h2><div class="sub">Porsi dari total yang terfilter</div><div id="donut"></div></div>
 </div>
 <div class="card" style="margin-bottom:12px">
@@ -151,7 +151,7 @@ const D=DATA,KURS=D.kurs,AREAS=['JKT','PDG','KPG'],AN={JKT:'Jakarta',PDG:'Padang
 const CLS=['CAPEX','OPEX','Prepayment'],CCOL={CAPEX:'var(--capex)',OPEX:'var(--opex)',Prepayment:'var(--pre)'};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const nf=(v,d=0)=>v.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
-let S={st:{},ac:{},sd:0,f:{area:'',cls:'',prio:'',status:'',q:''},cur:'IDR',zoom:'week'};
+let S={st:{},ac:{},sd:0,sb:false,f:{area:'',cls:'',prio:'',status:'',q:''},cur:'IDR',zoom:'week'};
 const GRP={A:['Legal & Perizinan','Keuangan','Event'],B:['Aset Properti','Kantor','IT','Container','Logistik','HSE','Asuransi','Vendor Khusus','Sewa']};
 const items=D.items.map(i=>{
   const r=i.rate*(i.cur==='USD'?KURS:1),base=i.qty*r,cont=base*D.cont,tax=base*((i.ppn?D.ppn:0)+i.ot),total=base+cont+tax;
@@ -173,10 +173,10 @@ const sum=(a,k)=>a.reduce((x,i)=>x+i[k],0);
 const niceMax=v=>{if(v<=0)return 1;const e=Math.pow(10,Math.floor(Math.log10(v)));const f=v/e;for(const n of[1,1.5,2,2.5,3,4,5,6,8,10])if(f<=n+1e-9)return n*e;return 10*e};
 const tf=v=>nf(v,v>=10?0:v>=1?1:2);
 
-function kpis(F){
-  const tot=sum(F,'total'),wk=new Float64Array(14);F.forEach(i=>{for(let d=1;d<=90;d++)wk[Math.ceil(d/7)]+=i.daily[d]});
+function kpis(F,Fc){
+  const tot=sum(F,'total'),wk=new Float64Array(14);Fc.forEach(i=>{for(let d=1;d<=90;d++)wk[Math.ceil(d/7)]+=i.daily[d]});
   let pk=0,pw=1;wk.forEach((v,w)=>{if(v>pk){pk=v;pw=w}});
-  let plan=0;F.forEach(i=>{for(let d=1;d<=S.sd;d++)plan+=i.daily[d]});
+  let plan=0;Fc.forEach(i=>{for(let d=1;d<=S.sd;d++)plan+=i.daily[d]});
   const act=F.reduce((x,i)=>x+(S.ac[i.id]||0)*1e6,0);
   const all=sum(items,'total');
   const c=[
@@ -212,7 +212,7 @@ function donut(F){
   s+=`<text x="100" y="96" text-anchor="middle" style="font:600 15px var(--f);fill:var(--ink)">${money(tot)}</text><text x="100" y="114" text-anchor="middle">total</text></svg>`;
   $('#donut').innerHTML=`<div class="donutwrap"><div>${s}</div><div class="dl">${CLS.map((c,k)=>`<div><i style="background:${CCOL[c]}"></i><span><b>${c}</b> ${nf(tot?v[k]/tot*100:0,1)}%</span><small>${money(v[k])}</small></div>`).join('')}</div></div>`;
 }
-function scurve(F){
+function scurve(F,All){
   const W=980,H=320,L=56,R=14,T=14,B=34,pw=W-L-R,ph=H-T-B;
   const cum=new Float64Array(91);F.forEach(i=>{for(let d=1;d<=90;d++)cum[d]+=i.daily[d]});for(let d=1;d<=90;d++)cum[d]+=cum[d-1];
   const act=new Float64Array(91);
@@ -230,7 +230,7 @@ function scurve(F){
     s+=`<line x1="${X(S.sd)}" x2="${X(S.sd)}" y1="${T}" y2="${T+ph}" stroke="var(--muted)" stroke-dasharray="2 3"/><path d="${a}" fill="none" stroke="var(--pdg)" stroke-width="2.5" stroke-dasharray="6 3"/><circle cx="${X(S.sd)}" cy="${Y(act[S.sd])}" r="4.5" fill="var(--pdg)"/><circle cx="${X(S.sd)}" cy="${Y(cum[S.sd])}" r="4.5" fill="var(--accent)"/>`}
   else s+=`<text x="${L+8}" y="${T+16}">Actual belum tampil. Geser tanggal status dan isi kolom Realisasi pada tabel.</text>`;
   s+=`<text x="${L}" y="${T-2}" style="font-size:10px">${dlab()}, kumulatif</text></svg>`;$('#scurve').innerHTML=s;
-  $('#sc-l').innerHTML=`<span><i style="background:var(--accent)"></i>Plan ${money(cum[90])}</span><span><i style="background:var(--pdg)"></i>Actual ${money(act[S.sd]||0)}${S.sd?' per '+dfmt(S.sd):''}</span>`;
+  $('#sc-l').innerHTML=`<span><i style="background:var(--accent)"></i>Plan ${money(cum[90])}${S.sb?'':' (tanpa dana standby '+money(sum((All||F).filter(i=>statusOf(i)==='Standby'),'total'))+')'}</span><span><i style="background:var(--pdg)"></i>Actual ${money(act[S.sd]||0)}${S.sd?' per '+dfmt(S.sd):''}</span>`;
   $('#sd-l').textContent=S.sd?'Hari '+S.sd+' ('+dfmt(S.sd)+')':'Hari 0';
 }
 function gantt(F){
@@ -269,14 +269,15 @@ function table(F){
   $('#tw').innerHTML=o;$('#tsub').textContent='Nilai dalam '+ul+'. Ubah status dan isi realisasi langsung pada baris.';
 }
 function save(){try{localStorage.setItem('eramarindo-cf-v1',JSON.stringify(S))}catch(e){}}
-function lite(){const F=filtered();kpis(F);bars(F);donut(F);scurve(F);gantt(F);ptl(F);save()}
+function lite(){const F=filtered(),Fc=S.sb?F:F.filter(i=>statusOf(i)!=='Standby');kpis(F,Fc);bars(Fc);donut(F);scurve(Fc,F);gantt(F);ptl(F);save()}
 function render(){lite();table(filtered())}
 function start(d){
   try{const l=JSON.parse(localStorage.getItem('eramarindo-cf-v1')||'null');if(l)S={...S,...l,f:{...S.f,...l.f}}}catch(e){}
   if(d&&d.S)S={...S,...d.S,f:{...S.f,...d.S.f}};
-  $('#f-area').value=S.f.area;$('#f-cls').value=S.f.cls;$('#f-prio').value=S.f.prio;$('#f-status').value=S.f.status;$('#f-q').value=S.f.q;$('#sd').value=S.sd;
+  $('#f-area').value=S.f.area;$('#f-cls').value=S.f.cls;$('#f-prio').value=S.f.prio;$('#f-status').value=S.f.status;$('#f-q').value=S.f.q;$('#sd').value=S.sd;$('#f-sb').checked=!!S.sb;
   $$('[data-z]').forEach(b=>b.classList.toggle('on',b.dataset.z===S.zoom));$('#c-idr').classList.toggle('on',S.cur==='IDR');$('#c-usd').classList.toggle('on',S.cur==='USD');
   [['area','#f-area'],['cls','#f-cls'],['prio','#f-prio'],['status','#f-status']].forEach(([k,s])=>$(s).addEventListener('change',e=>{S.f[k]=e.target.value;render()}));
+  $('#f-sb').addEventListener('change',e=>{S.sb=e.target.checked;lite()});
   $('#f-q').addEventListener('input',e=>{S.f.q=e.target.value;render()});
   $('#f-reset').onclick=()=>{S.f={area:'',cls:'',prio:'',status:'',q:''};['#f-area','#f-cls','#f-prio','#f-status','#f-q'].forEach(s=>$(s).value='');render()};
   $('#sd').addEventListener('input',e=>{S.sd=+e.target.value;lite()});
