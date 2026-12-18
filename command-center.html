@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eramarindo command center</title>
+<meta name="claude:search" content="Rancangan dashboard keuangan dan operasional Eramarindo Corporation (enterprise command center): ringkasan eksekutif, tujuh klaster modul bisnis dan lima modul pelengkap dengan daftar KPI, sumber data, dan angka rencana dari budget 90 hari. Mirip peta modul atau katalog KPI untuk C-level.">
+<style>
+/* layout: left rail of clusters, executive summary first, then one grid of module cards per cluster. Slate ink, teal accent, status chips. */
+:root{--bg:#f3f5f4;--panel:#fff;--ink:#14212b;--muted:#5b6872;--line:#dde3e1;--accent:#0b5c6b;--soft:#e8f0ef;--ok:#1f7a4d;--wait:#8a6d1a;--warn:#b3261e;--f:system-ui,'Segoe UI',Roboto,sans-serif;--m:ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171d;--panel:#18222b;--ink:#e6ebef;--muted:#97a3ae;--line:#2a3743;--accent:#4fb3c4;--soft:#1f2c36;--ok:#5fd08f;--wait:#e0b94f;--warn:#ff8a80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10171d;--panel:#18222b;--ink:#e6ebef;--muted:#97a3ae;--line:#2a3743;--accent:#4fb3c4;--soft:#1f2c36;--ok:#5fd08f;--wait:#e0b94f;--warn:#ff8a80;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:14px/1.45 var(--f)}
+h1,h2,h3{margin:0;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><div style="background:#fff4d6;color:#5a4300;border-bottom:1px solid #e3c766;padding:6px 16px;font:500 12px system-ui,sans-serif;text-align:center">Simulasi perencanaan. Angka adalah asumsi awal dan belum merupakan komitmen atau data final.</div>
+<style>
+.shell{display:grid;grid-template-columns:230px minmax(0,1fr);max-width:1400px;margin:0 auto}
+nav{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:18px 12px 18px 16px;border-right:1px solid var(--line)}
+nav b{display:block;font-size:15px;margin-bottom:2px}nav small{color:var(--muted);display:block;margin-bottom:14px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:13px}
+nav a:hover{background:var(--soft)}nav a i{font:11px var(--m);font-style:normal;color:var(--muted)}
+nav a.on{background:var(--soft);font-weight:600}
+main{padding:20px 18px 40px;min-width:0}
+.hd p{color:var(--muted);max-width:80ch;margin:6px 0 0}
+.hd h1{font-size:24px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+input[type=search]{font:13px var(--f);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 10px;min-width:240px}
+.seg{display:inline-flex}.seg button{font:500 13px var(--f);color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:7px 12px;cursor:pointer;margin-left:-1px}.seg button:first-child{border-radius:6px 0 0 6px;margin:0}.seg button:last-child{border-radius:0 6px 6px 0}.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.sec{margin-top:26px;scroll-margin-top:12px}
+.sec>h2{font-size:17px;display:flex;align-items:baseline;gap:10px}.sec>h2 span{font:12px var(--m);color:var(--muted)}
+.sec>p{color:var(--muted);margin:3px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-width:0}
+.card h3{font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.chip{font:500 10px var(--m);padding:2px 7px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.ok{color:var(--ok)}.wait{color:var(--wait)}
+dl{margin:8px 0 0;display:grid;gap:5px}
+dl div{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:12.5px;border-top:1px solid var(--line);padding-top:5px}
+dt{color:var(--muted)}dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+dd.nil{color:var(--muted);font-weight:400}
+.src{margin-top:8px;font-size:11.5px;color:var(--muted)}
+.exec{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.big{font:600 26px var(--f);font-variant-numeric:tabular-nums;margin:6px 0 2px}
+.al{display:grid;gap:7px;margin:8px 0 0;padding:0;list-style:none;font-size:13px}.al li{border-left:3px solid var(--warn);padding-left:8px}.al small{display:block;color:var(--muted)}
+.note{background:var(--soft);border-radius:8px;padding:10px 14px;font-size:13px;margin-top:14px;max-width:90ch}
+a.lnk{color:var(--accent)}
+@media (max-width:820px){.shell{grid-template-columns:1fr}nav{position:static;height:auto;border:0;border-bottom:1px solid var(--line)}nav a{display:inline-flex}}
+</style>
+<div class="shell">
+<nav id="nav" aria-label="Klaster"><b>Command Center</b><small>Eramarindo Corporation</small></nav>
+<main>
+<div class="hd"><h1>Enterprise Command Center</h1>
+<p>Peta modul dashboard keuangan dan operasional untuk C-level sampai manajer lini. Angka berlabel "Dari rencana budget" berasal dari budget persiapan 90 hari. KPI lain menunggu sumber data dan belum berisi angka.</p></div>
+<div class="tools"><input id="q" type="search" placeholder="Cari modul atau KPI" aria-label="Cari modul atau KPI"><div class="seg" role="group" aria-label="Tampilan"><button type="button" data-v="all" class="on">Semua modul</button><button type="button" data-v="plan">Ada angka rencana</button><button type="button" data-v="wait">Menunggu data</button></div><a class="lnk" href="index.html" style="align-self:center">Buka cashflow 90 hari</a></div>
+<div id="out"></div>
+<div class="note">Daftar sumber menyebut 28 modul bisnis, tetapi hanya 25 yang diuraikan (5 keuangan, 4 SDM-umum-hukum-IT, 4 rantai pasok, 5 energi, 3 kawasan, 4 HSSE). Tiga modul sisanya belum ada namanya. Lima modul pelengkap (ERM, CMMS, CRM, CSR, Audit dan GCG) ditambahkan di akhir.</div>
+</main></div>
+<script>
+const P={
+"total": "Rp 2,50 T",
+"base": "Rp 1,96 T",
+"cont": "Rp 343,6 M",
+"tax": "Rp 192,9 M",
+"capex": "Rp 1,55 T",
+"opex": "Rp 69,1 M",
+"pre": "Rp 877,6 M",
+"jkt": "Rp 1,64 T",
+"pdg": "Rp 326,4 M",
+"kpg": "Rp 530,3 M",
+"c30": "Rp 1,36 T",
+"c60": "Rp 1,74 T",
+"c90": "Rp 2,50 T",
+"audit": "Rp 4,4 M",
+"rek": 24,
+"ins": "Rp 9,2 M",
+"salary": "Rp 27,0 M",
+"persons": 276.0,
+"sec": 70.0,
+"train": "Rp 6,2 M",
+"med": "Rp 793 jt",
+"legal": "Rp 4,2 M",
+"it": "Rp 18,5 M",
+"cont_units": 470,
+"vessels": 14,
+"charter": "Rp 707,5 M",
+"prop": "Rp 554,0 M",
+"rent": "Rp 41,7 M",
+"safety": "Rp 4,0 M",
+"sec_cost": "Rp 1,7 M",
+"logis": "Rp 45,7 M",
+"dp": "Rp 826,7 M",
+"ppn": "Rp 175,3 M",
+"bphtb": "Rp 16,5 M",
+"pph21": "Rp 1,1 M",
+"kont": "Rp 759,7 M"
+};
+const ex={fin:[['Total rencana 90 hari',P.total],['Kontingensi 17,5%',P.cont],['Pajak (PPN, BPHTB, PPh 21)',P.tax]]};
+// kpi: [nama, nilai rencana atau null]
+const C=[
+['exec','Ringkasan eksekutif','Kesehatan perusahaan sebelum masuk ke detail departemen.',[]],
+['keu','Keuangan, pajak dan tresuri','5 modul',[
+ ['Finance & Accounting Management',[['Laporan laba rugi real-time'],['Neraca dan rasio likuiditas/solvabilitas'],['Status tutup buku per entitas'],['Budget audit keuangan 2023-2025',P.audit]],'SAP / Odoo / Excel'],
+ ['Budgeting Management',[['Total rencana CAPEX',P.capex],['Total rencana OPEX',P.opex],['Total rencana Prepayment',P.pre],['Realisasi vs plan per departemen'],['Variance analysis']],'Budget 90 hari + ERP'],
+ ['Treasury, Cash & Cashana',[['Kebutuhan kas kumulatif sampai H30',P.c30],['Kebutuhan kas kumulatif sampai H60',P.c60],['Kebutuhan kas kumulatif sampai H90',P.c90],['Rekening bank (dormant) direncanakan',P.rek+' rekening'],['Saldo kas harian dan eksposur valas']],'Budget 90 hari + bank'],
+ ['Tax Management',[['Estimasi PPN 11%',P.ppn],['Estimasi BPHTB 5%',P.bphtb],['PPh 21 ditanggung perusahaan',P.pph21],['Kepatuhan SPT dan kalender jatuh tempo']],'Budget 90 hari + e-Faktur'],
+ ['Asuransi Management',[['Premi tahunan direncanakan',P.ins],['Daftar polis aktif'],['Jadwal perpanjangan polis'],['Status progres klaim']],'Budget 90 hari + broker']]],
+['sdm','SDM, umum, hukum dan IT','4 modul',[
+ ['HR Capital & Training',[['Headcount direncanakan (gaji)',nfx(P.persons)+' orang'],['Gaji 90 hari',P.salary],['Budget training dan sertifikasi',P.train],['Budget medical test',P.med],['Turnover, absensi dan lembur']],'Budget 90 hari + HRIS'],
+ ['General Affair & Building Management',[['Budget gedung dan gudang',P.prop],['Prepayment sewa kantor dan gudang',P.rent],['Okupansi gedung dan mess'],['Jadwal pemeliharaan fasilitas']],'Budget 90 hari + GA'],
+ ['Corporate Legal, Corsec & Media',[['Budget legalitas, notaris, ISO, izin',P.legal],['Masa berlaku izin (alert H-90)'],['Status sengketa hukum'],['Sentimen media']],'Budget 90 hari + register izin'],
+ ['IT & Telekomunikasi',[['Budget peralatan IT dan telekomunikasi',P.it],['Uptime jaringan dan server'],['Konektivitas VSAT kapal dan remote site'],['Tiket helpdesk dan ancaman siber']],'Budget 90 hari + NMS']]],
+['scm','Rantai pasok, logistik, maritim dan armada','4 modul',[
+ ['SCM & Procurement',[['Budget peralatan logistik dan warehouse',P.logis],['Lead time pengadaan'],['Status Purchase Order'],['Evaluasi vendor dan cost saving']],'Budget 90 hari + ERP'],
+ ['Logistic Shorebase Management',[['Container direncanakan (unit)',nfx(P.cont_units)],['Utilitas open yard dan gudang'],['Pergerakan kargo harian'],['Jadwal loading/unloading']],'Budget 90 hari + WMS'],
+ ['Pelayaran & Fleet Management',[['Kapal time charter direncanakan',P.vessels+' kapal'],['Budget kontrak perkapalan',P.charter],['Posisi live AIS/GPS'],['Availability vs maintenance'],['Konsumsi BBM per mil']],'Budget 90 hari + AIS'],
+ ['Fuel Bunker Management',[['Stok BBM tangki bunker'],['Volume bunkering'],['Selisih susut (losses)'],['Harga beli vs jual']],'Tank gauging / ERP']]],
+['energi','Energi, utilitas, terminal dan proyek','5 modul',[
+ ['Oil & Gas Management',[['Volume produksi/lifting harian'],['Tekanan dan suhu sumur/pipa'],['Realisasi kontrak offtake']],'SCADA'],
+ ['Terminal & Storage Tank Management',[['Kapasitas terpakai vs ullage per tangki'],['Throughput'],['Jetty occupancy']],'SCADA / TMS'],
+ ['Water & Distribution Management',[['Produksi air bersih/SWRO (m3/hari)'],['Non-Revenue Water'],['Kualitas air (TDS/pH)'],['Tekanan distribusi']],'SCADA'],
+ ['Power & Distribution Management',[['Beban puncak'],['Kapasitas terpasang vs terpakai'],['SAIDI / SAIFI'],['Efisiensi bahan bakar']],'SCADA'],
+ ['Design & Engineering Management',[['Kurva-S proyek EPC'],['Schedule variance'],['Daftar ECR'],['Penyelesaian punch list']],'Primavera / Excel']]],
+['kaw','Kawasan, lahan dan agribisnis','3 modul',[
+ ['Kawasan Ekonomi Khusus (KEK)',[['Luas lahan terjual/tersewa'],['Tenant aktif'],['Realisasi investasi tenant'],['Serapan tenaga kerja']],'CRM + Excel'],
+ ['Land Acquisition & Surveillance',[['Peta GIS status pembebasan'],['Legalitas HGB/HGU/HPL'],['Pantauan patok dan okupasi ilegal']],'GIS / drone'],
+ ['Food Estate Management',[['Luas tanam vs panen'],['Proyeksi yield'],['Stok pupuk dan benih'],['Serapan hasil panen']],'Agri-IoT / Excel']]],
+['hsse','K3, keamanan, lingkungan dan kesehatan','4 modul',[
+ ['HSE Management',[['Budget PPE dan safety kantor',P.safety],['Safe man-hours'],['Near-miss dan LTI'],['Kepatuhan Permit to Work']],'Budget 90 hari + HSE register'],
+ ['Security Patrol Management',[['Personel keamanan direncanakan',nfx(P.sec)+' orang'],['Budget tim keamanan',P.sec_cost],['Log patroli real-time'],['Insiden keamanan dan CCTV']],'Budget 90 hari + patrol app'],
+ ['Amdal & Waste Management',[['Volume limbah B3 vs terangkut'],['Kepatuhan RKL-RPL / PROPER'],['Baku mutu emisi dan air limbah']],'Lab / Excel'],
+ ['Medical & Clinic Management',[['Budget medical check-up awal',P.med],['Kunjungan klinik'],['Status MCU tahunan'],['Ketersediaan obat, ambulans, medevac']],'Budget 90 hari + klinik']]],
+['plus','Modul pelengkap','5 modul',[
+ ['Enterprise Risk Management (ERM)',[['Risk heatmap lintas divisi'],['Tingkat mitigasi risiko strategis'],['Key Risk Indicators']],'Risk register'],
+ ['Asset Lifecycle & Maintenance (CMMS)',[['Jadwal preventive/predictive'],['MTBF'],['Nilai penyusutan aset']],'CMMS'],
+ ['Customer / Tenant & Stakeholder CRM',[['Kepuasan klien dan penyewa'],['Kontrak akan berakhir'],['Keluhan pelanggan']],'CRM'],
+ ['CSR & Community Development',[['Realisasi anggaran program sosial'],['Indeks kepuasan masyarakat']],'Excel / survei'],
+ ['Internal Audit & GCG',[['Tindak lanjut temuan audit'],['Kepatuhan SOP'],['Laporan whistleblowing']],'Audit tracker']]]
+];
+function nfx(v){return Math.round(v).toLocaleString('id-ID')}
+const $=s=>document.querySelector(s);let view='all',q='';
+function card(m){const has=m[1].some(k=>k[1]!==undefined);
+ return {has,html:`<article class="card"><h3>${m[0]}<span class="chip ${has?'ok':'wait'}">${has?'Dari rencana budget':'Menunggu data'}</span></h3><dl>${m[1].map(k=>`<div><dt>${k[0]}</dt><dd class="${k[1]===undefined?'nil':''}">${k[1]===undefined?'belum terhubung':k[1]}</dd></div>`).join('')}</dl><div class="src">Sumber data: ${m[2]}</div></article>`}}
+function execHtml(){return `<section class="sec" id="exec"><h2>Ringkasan eksekutif</h2><p>Halaman beranda untuk C-level.</p><div class="exec">
+<div class="card"><h3>Financial snapshot<span class="chip ok">Dari rencana budget</span></h3><div class="big">${P.total}</div><div class="src" style="margin:0">Rencana pengeluaran 90 hari (21 Des 2026 – 19 Mar 2027)</div><dl><div><dt>Jakarta</dt><dd>${P.jkt}</dd></div><div><dt>Padang</dt><dd>${P.pdg}</dd></div><div><dt>Kupang</dt><dd>${P.kpg}</dd></div><div><dt>Pendapatan vs target, EBITDA, margin</dt><dd class="nil">belum terhubung</dd></div></dl></div>
+<div class="card"><h3>Operational readiness index<span class="chip wait">Menunggu data</span></h3><dl><div><dt>Ketersediaan armada</dt><dd class="nil">belum terhubung</dd></div><div><dt>Utilitas terminal dan tangki</dt><dd class="nil">belum terhubung</dd></div><div><dt>Uptime air dan listrik</dt><dd class="nil">belum terhubung</dd></div><div><dt>Kepatuhan HSE</dt><dd class="nil">belum terhubung</dd></div></dl></div>
+<div class="card"><h3>Critical alerts dan bottleneck<span class="chip ok">Dari rencana budget</span></h3><ul class="al"><li>DP Vendor Khusus jatuh tempo H15 (4 Jan)<small>Total DP ${P.dp}. Kontrak vendor belum ada.</small></li><li>Legalitas, notaris, alamat pajak selesai H30 (19 Jan)<small>Prioritas P1, dasar semua izin operasi.</small></li><li>Kebutuhan kas ${P.c30} sudah terpakai di H30<small>Dari total ${P.c90}.</small></li><li>Audit 2023-2025 selesai H69 (28 Feb)<small>Ketergantungan untuk pelaporan dan pajak.</small></li></ul></div></div></section>`}
+function render(){let out='',nav='<b>Command Center</b><small>Eramarindo Corporation</small>';
+ C.forEach(c=>{const cnt=c[3].length;nav+=`<a href="#${c[0]}" data-id="${c[0]}">${c[1]}<i>${cnt||''}</i></a>`;
+  if(c[0]==='exec'){if(view==='all'&&!q)out+=execHtml();return}
+  const cs=c[3].map(card).filter(x=>(view==='all'||(view==='plan'&&x.has)||(view==='wait'&&!x.has)));
+  const f=c[3].map((m,i)=>[m,cs]).length;
+  const shown=c[3].filter(m=>{const has=m[1].some(k=>k[1]!==undefined);if(view==='plan'&&!has)return false;if(view==='wait'&&has)return false;
+   return !q||(m[0]+' '+m[1].map(k=>k[0]).join(' ')).toLowerCase().includes(q)}).map(card);
+  if(shown.length)out+=`<section class="sec" id="${c[0]}"><h2>${c[1]} <span>${c[2]}</span></h2><div class="grid">${shown.map(s=>s.html).join('')}</div></section>`});
+ $('#out').innerHTML=out||'<p class="note">Tidak ada modul yang cocok.</p>';$('#nav').innerHTML=nav}
+$('#q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x===b));render()});
+render();
+</script>
+</body>
+</html>
