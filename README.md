@@ -8,6 +8,7 @@ Budget persiapan 90 hari Eramarindo Corporation (21 Des 2026 – 19 Mar 2027), e
 |---|---|
 | `index.html` | Dashboard cashflow: filter, KPI, plan funding per area, donut, S-Curve, Gantt, project timeline, tabel unit rate |
 | `command-center.html` | Peta modul Enterprise Command Center (ringkasan eksekutif, 25 modul + 5 pelengkap) |
+| `Templat-Impor-Dashboard.xlsx` | Templat impor realisasi, pos biaya, dan status ke dashboard (sheet Realisasi, Pos Biaya, Status) |
 | `Eramarindo-Budget-90-Hari.xlsx` | Rincian 210 pos biaya dengan rumus unit rate, kontingensi 17,5% dan pajak |
 
 Menampilkan online: aktifkan GitHub Pages (Settings > Pages > Deploy from a branch > `main` / root).
