@@ -1,0 +1,9 @@
+-- Skema database Neon untuk dashboard cashflow Eramarindo (ringkasan dari yang sudah dijalankan)
+-- Login: Neon Auth (Better Auth), email + kata sandi, verifikasi email OTP wajib.
+-- Akses data: Neon Data API dengan Row Level Security. Hanya email yang terdaftar di user_roles yang bisa membaca.
+create table public.user_roles(email text primary key, role text not null check (role in ('admin','editor','viewer')), created_at timestamptz not null default now());
+create table public.budget_items(id integer primary key, area text not null check (area in ('JKT','PDG','KPG')), sec text not null, cls text not null check (cls in ('CAPEX','OPEX','Prepayment')), name text not null, unit text not null default 'paket', qty numeric not null, rate numeric not null, cur text not null check (cur in ('IDR','USD')), ppn boolean not null default true, ot numeric not null default 0, otn text not null default '', prio text not null check (prio in ('P1','P2','P3')), start_day integer not null check (start_day between 1 and 90), dur_day integer not null check (dur_day >= 1), prof text not null check (prof in ('even','front','back','dp30','monthly')), grp text not null default 'Lainnya', status text not null default 'Rencana' check (status in ('Rencana','Standby','Berjalan','Terkomitmen','Dibayar')), actual_idr numeric not null default 0, updated_by text, updated_at timestamptz not null default now());
+create table public.app_settings(key text primary key, value jsonb not null, updated_by text, updated_at timestamptz not null default now());
+create table public.audit_log(id bigserial primary key, at timestamptz not null default now(), by_email text, action text not null, detail jsonb);
+-- current_email(): email terverifikasi milik pengguna yang sedang login; app_role(): peran dari user_roles
+-- Kebijakan RLS: baca = punya peran; tulis data = admin atau editor; kelola user_roles = admin; baca audit_log = admin.
