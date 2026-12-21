@@ -382,13 +382,14 @@ function getter(row){const m={};Object.keys(row).forEach(k=>m[normH(k)]=row[k]);
     for(const k of keys){const h=Object.keys(m).find(x=>x.startsWith(k)&&m[x]!=='');if(h)return m[h]}return ''}}
 function say(id,ok,msg,list){const e=$('#res-'+id);e.className='res '+(ok?'ok':'bad');e.innerHTML=msg+(list&&list.length?'<ul>'+list.slice(0,6).map(x=>'<li>'+x+'</li>').join('')+(list.length>6?'<li>dan '+(list.length-6)+' lainnya</li>':'')+'</ul>':'')}
 const lookup=()=>new Map(items.map(i=>[String(i.id),i]));
-async function impAc(f){const rows=await readRows(f,'Realisasi'),L=lookup(),bad=[];let n=0,day=0;
+async function impAc(f){const rows=await readRows(f,'Realisasi'),L=lookup(),bad=[];let n=0,day=0,blank=0;
   rows.forEach((r,k)=>{const g=getter(r),id=String(g(['no','id','nomor'])).trim(),v=parseNum(g(['realisasirp','realisasi','actual','aktual'])),h=parseNum(g(['hari','harike']));
     if(!id&&isNaN(v))return;if(!L.has(id)){bad.push('Baris '+(k+2)+': No '+(id||'kosong')+' tidak ditemukan');return}
-    if(isNaN(v)){bad.push('Baris '+(k+2)+': nilai realisasi bukan angka');return}
+    const raw=String(g(['realisasirp','realisasi','actual','aktual'])).trim();
+    if(isNaN(v)){if(raw==='')blank++;else bad.push('Baris '+(k+2)+': nilai realisasi "'+raw+'" bukan angka');return}
     S.ac[id]=v/1e6;n++;(window._ap=window._ap||[]).push(id);if(!isNaN(h))day=Math.max(day,Math.min(90,Math.max(0,h)))});
   const d=+$('#imp-day').value||day;if(d>0){S.sd=d;$('#sd').value=d}
-  render();persist.many((window._ap||[]).splice(0));persist.sd();say('ac',n>0,n+' realisasi diterapkan.'+(S.sd?' Tanggal status hari ke-'+S.sd+'.':' Isi Hari status agar kurva Actual tampil.'),bad)}
+  render();persist.many((window._ap||[]).splice(0));persist.sd();say('ac',n>0,(n>0?n+' realisasi diterapkan.':'Belum ada angka realisasi di berkas ini. Isi kolom Realisasi (Rp) lalu unggah lagi.')+(blank?' '+blank+' baris kosong dilewati.':'')+(n>0?(S.sd?' Tanggal status hari ke-'+S.sd+'.':' Isi Hari status agar kurva Actual tampil.'):''),bad)}
 async function impSt(f){const rows=await readRows(f,'Status'),L=lookup(),bad=[];let n=0;
   rows.forEach((r,k)=>{const g=getter(r),id=String(g(['no','id','nomor'])).trim(),s=String(g(['status'])).trim().toLowerCase();
     if(!id&&!s)return;const st=STATUSES.find(x=>x.toLowerCase()===s);
