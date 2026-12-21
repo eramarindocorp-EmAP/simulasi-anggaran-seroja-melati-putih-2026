@@ -84,7 +84,7 @@ body.ro .imp-card,body:not(.admin) #imp-reset,body:not(.admin) #sec-adm{display:
 <div id="amsg" role="status"></div>
 <p class="s" style="margin-top:12px">Akses hanya untuk email yang sudah didaftarkan administrator. Setelah mendaftar, hubungi administrator agar email Anda diberi peran.</p>
 </div></div>
-<div id="noaccess" hidden style="position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px"><div class="card" style="max-width:440px"><h2>Akun belum punya akses</h2><p style="color:var(--muted)">Email <b id="na-email"></b> sudah masuk, tetapi belum diberi peran. Minta administrator menambahkan email ini sebagai admin, editor, atau viewer.</p><button type="button" id="na-out">Keluar</button></div></div>
+<div id="noaccess" hidden style="position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px"><div class="card" style="max-width:440px"><h2>Akun belum punya akses</h2><p style="color:var(--muted)">Email <b id="na-email"></b> sudah masuk, tetapi belum diberi peran. Minta administrator menambahkan email ini sebagai admin, editor, atau viewer.</p><pre id="na-diag" style="white-space:pre-wrap;font-size:11px;background:var(--soft);padding:8px;border-radius:6px;max-height:160px;overflow:auto"></pre><button type="button" id="na-out">Keluar</button></div></div>
 
 <style>
 .wrap{max-width:1320px;margin:0 auto;padding:0 16px}
@@ -489,7 +489,7 @@ async function afterLogin(){
   const rr=await client.from('user_roles').select('email,role');
   if(rr.error){msg('Gagal membaca peran: '+errTxt(rr.error),'bad');return}
   const mine=(rr.data||[]).find(x=>x.email.toLowerCase()===email);
-  if(!mine){$('#auth').hidden=true;$('#na-email').textContent=email;$('#noaccess').hidden=false;return}
+  if(!mine){$('#auth').hidden=true;$('#na-email').textContent=email;$('#noaccess').hidden=false;try{const w=await client.rpc('whoami');$('#na-diag').textContent=JSON.stringify(w.error?{error:w.error.message||w.error}:w.data,null,1)}catch(e){$('#na-diag').textContent='diag: '+(e.message||e)}return}
   ME.role=mine.role;RO=ME.role==='viewer';
   document.body.classList.toggle('ro',RO);document.body.classList.toggle('admin',ME.role==='admin');
   $('#auth').hidden=true;$('#noaccess').hidden=true;$('#me').hidden=false;$('#me-email').textContent=email;$('#me-role').textContent=ME.role;
